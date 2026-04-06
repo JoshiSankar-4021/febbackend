@@ -1,7 +1,14 @@
 import pool from "../../../lib/db";
+import {cors} from "../../../lib/cros";
+
 export default async function Posts(req,res){
+
+    if(cors(req,res)) return;
+
     const method = req.method;
     const action = req.query.action;
+
+     // Handle CORS preflight and exit if it's an OPTIONS request
     
     if(method === "POST"){
         if(action==="post1"){
